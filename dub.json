@@ -1,0 +1,25 @@
+{
+    "authors" : ["Name"],
+    "copyright" : "Copyright © 2025, Name",
+    "description" : "A game made with Parin.",
+    "license" : "proprietary",
+    "name" : "game",
+    "stringImportPaths": [
+        "assets"
+    ],
+    "dependencies": {
+        "parin": "*"
+    },
+    "configurations": [
+        {
+            "name": "default",
+            "targetType": "executable"
+        },
+        {
+            "name": "wasm",
+            "targetType": "library",
+            "targetName": "game_wasm",
+            "dflags": ["-mtriple=wasm32-unknown-unknown-wasm", "-checkaction=halt", "-i", "--release", "-betterC"]
+        }
+    ]
+}
