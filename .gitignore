@@ -1,5 +1,6 @@
 .dub
 game
+sun_simulator
 favicon.ico
 lib*
 test*
