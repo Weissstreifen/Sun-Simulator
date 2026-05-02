@@ -35,7 +35,7 @@ struct StateManager
     State _current;
     State _next;
 
-    Vec2[] stars;
+    List!Vec2 stars;
     bool isSecret = false;
 
     bool transitioning;

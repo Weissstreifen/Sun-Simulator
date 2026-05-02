@@ -14,17 +14,17 @@ struct Level3State
     mixin distinct!StateBase;
 
     Sun sun;
-    Planet[] planets;
+    List!Planet planets;
     bool won = false;
 
     void ready()
     {
         this.sun = Sun(Vec2(100), true);
         this.sun.position = resolution() / 2;
-        this.planets ~= Planet(1, 122, 134, 0.97, false, 4, 69.0f);
-        this.planets ~= Planet(2.1, 220, 111, 0.5, false, 3, -270.0f);
-        this.planets ~= Planet(2.4, 310, 87, 0.21, false, 2, 1337.0f);
-        this.planets ~= Planet(1.4, 270, 93, 0.11, false, 5, 420.0f);
+        this.planets.push(Planet(1, 122, 134, 0.97, false, 4, 69.0f));
+        this.planets.push(Planet(2.1, 220, 111, 0.5, false, 3, -270.0f));
+        this.planets.push(Planet(2.4, 310, 87, 0.21, false, 2, 1337.0f));
+        this.planets.push(Planet(1.4, 270, 93, 0.11, false, 5, 420.0f));
     }
 
     void checkIsOver()

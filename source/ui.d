@@ -4,7 +4,7 @@ import app;
 import parin;
 import planet;
 
-void drawUI(Planet[] planets)
+void drawUI(List!Planet planets)
 {
     drawRect(Rect(Vec2(0), Vec2(resolution.x, 64)), BACKGROUND_COLOR);
     drawRect(Rect(Vec2(0), Vec2(resolution.x, 64)), FOREGROUND_COLOR, 2);
