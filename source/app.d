@@ -11,6 +11,7 @@ enum Rgba FOREGROUND_COLOR_ALPHA = Rgba(255, 255, 161, 180);
 enum int NUMBER_OF_BACKGROUND_STARS = 69;
 
 SoundId backgroundMusic = SoundId();
+SoundId laserSound = SoundId();
 
 void ready()
 {
@@ -18,8 +19,10 @@ void ready()
     setWindowBackgroundColor(BACKGROUND_COLOR);
     setDefaultTexture(loadTexture("spritesheet.png"));
 
+    laserSound = loadSound("laser.ogg", 0.2, 1.0, true);
     backgroundMusic = loadSound("background.mp3", 0.02, 1.0, true);
     backgroundMusic.playSound();
+    setMasterVolume(1.0f);
 
     foreach (i; 0 .. NUMBER_OF_BACKGROUND_STARS)
     {

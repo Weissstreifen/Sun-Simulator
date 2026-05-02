@@ -51,7 +51,14 @@ struct StateManager
     {
         if (Keyboard.m.isPressed())
         {
-            backgroundMusic.toggleSoundIsPaused();
+            if (masterVolume == 0.0f)
+            {
+                setMasterVolume(1.0f);
+            }
+            else
+            {
+                setMasterVolume(0.0f);
+            }
         }
 
         if (transitioning)

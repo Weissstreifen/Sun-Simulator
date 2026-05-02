@@ -21,6 +21,9 @@ struct Sun
     int intensity = 0;
     float power;
     float basePower = 15;
+    float fadeDuration = 0.5f;
+    float fadeSpeed = 0.0f;
+    bool fadingOut = false;
 
     this(Vec2 position, bool active = false)
     {
@@ -30,12 +33,39 @@ struct Sun
         this.active = active;
     }
 
-    void drawLaser()
+    void fadeOutSound()
     {
-        if (this.intensity == 0)
+    }
+
+    void drawLaser(float dt)
+    {
+        if (this.fadingOut && this.intensity > 0)
         {
+            this.fadingOut = false;
+        }
+
+        if (this.fadingOut)
+        {
+            laserSound.setVolume(laserSound.volume - this.fadeSpeed * dt);
+            if (laserSound.volume <= 0)
+            {
+                laserSound.setVolume(0.0f);
+                this.fadingOut = false;
+                laserSound.stopSound();
+            }
             return;
         }
+
+        if (this.intensity == 0)
+        {
+            this.fadingOut = true;
+            this.fadeSpeed = laserSound.volume / this.fadeDuration;
+            this.fadeOutSound();
+            return;
+        }
+
+        laserSound.setVolume(0.2f);
+        laserSound.playSound();
 
         Vec2 origin = this.position;
         Vec2 dir = (mouse() - origin).normalize();
@@ -164,7 +194,7 @@ struct Sun
         if (active)
         {
             this.changeLaserWidth();
-            this.drawLaser();
+            this.drawLaser(dt);
         }
         drawSprite(this.atlas, this.sprite, DrawOptions(Vec2(2)));
     }
