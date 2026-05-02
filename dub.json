@@ -1,9 +1,9 @@
 {
-    "authors" : ["Name"],
-    "copyright" : "Copyright © 2025, Name",
+    "authors" : ["Weißstreifen"],
+    "copyright" : "Copyright © 2025, Weißstreifen",
     "description" : "A game made with Parin.",
-    "license" : "proprietary",
-    "name" : "game",
+    "license" : "MIT",
+    "name" : "sun_simulator",
     "stringImportPaths": [
         "assets"
     ],

@@ -49,6 +49,11 @@ struct StateManager
 
     bool update(float dt)
     {
+        if (Keyboard.m.isPressed())
+        {
+            backgroundMusic.toggleSoundIsPaused();
+        }
+
         if (transitioning)
         {
             this.transitionTime += dt;

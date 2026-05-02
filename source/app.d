@@ -10,17 +10,24 @@ enum Rgba FOREGROUND_COLOR = Rgba(255, 255, 161);
 enum Rgba FOREGROUND_COLOR_ALPHA = Rgba(255, 255, 161, 180);
 enum int NUMBER_OF_BACKGROUND_STARS = 69;
 
+SoundId backgroundMusic = SoundId();
+SoundId laserSound = SoundId();
+
 void ready()
 {
     lockResolution(960, 540);
     setWindowBackgroundColor(BACKGROUND_COLOR);
     setDefaultTexture(loadTexture("spritesheet.png"));
 
-    import std.random : uniform;
+    backgroundMusic = loadSound("background.mp3", 0.02, 1.0, true);
+    laserSound = loadSound("laser.ogg", 0.2, 1.0, true);
+    backgroundMusic.playSound();
 
     foreach (i; 0 .. NUMBER_OF_BACKGROUND_STARS)
     {
-        manager.stars ~= Vec2(uniform!"[]"(32, 928), uniform!"[]"(100, 440));
+        int x = randi() % (928 - 32) + 32;
+        int y = randi() % (440 - 100) + 100;
+        manager.stars ~= Vec2(x, y);
     }
 
     manager.changeTo!TitleState();
@@ -46,4 +53,4 @@ void finish()
     manager.finish();
 }
 
-mixin runGame!(ready, update, finish);
+mixin runGame!(ready, update, finish, defaultEngineWidth, defaultEngineHeight, "Sun Simulator");

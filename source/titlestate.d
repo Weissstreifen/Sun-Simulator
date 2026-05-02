@@ -49,8 +49,11 @@ struct TitleState
         options.color = FOREGROUND_COLOR;
         options.hook = Hook.center;
         drawText("by Weissstreifen", Vec2(resolution.x / 2 + 60, 85), options);
-        drawText("Press <space> to start.", Vec2(resolution.x / 2, 470), options);
-        drawText("Press <q> for a tutorial.", Vec2(resolution.x / 2, 500), options);
+        drawText("Music by Cleyton Kauffman - https://soundcloud.com/cleytonkauffman", Vec2(
+                resolution.x / 2, 525), options);
+        drawText("Press <space> to start.", Vec2(resolution.x / 2, 420), options);
+        drawText("Press <q> for a tutorial.", Vec2(resolution.x / 2, 450), options);
+        drawText("Press <m> to mute.", Vec2(resolution.x / 2, 480), options);
         return Keyboard.esc.isPressed;
     }
 
