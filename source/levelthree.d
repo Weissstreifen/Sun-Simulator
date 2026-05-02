@@ -74,7 +74,7 @@ struct Level3State
             }
         }
 
-        return Keyboard.esc.isPressed;
+        return false;
     }
 
     void finish()

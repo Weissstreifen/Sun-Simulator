@@ -31,7 +31,7 @@ struct TutorialState
 
         drawText("Press <space> to go to the title.", Vec2(resolution.x / 2, 500), options);
 
-        return Keyboard.esc.isPressed;
+        return false;
     }
 
     void finish()

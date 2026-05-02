@@ -54,7 +54,7 @@ struct TitleState
         drawText("Press <space> to start.", Vec2(resolution.x / 2, 420), options);
         drawText("Press <q> for a tutorial.", Vec2(resolution.x / 2, 450), options);
         drawText("Press <m> to mute.", Vec2(resolution.x / 2, 480), options);
-        return Keyboard.esc.isPressed;
+        return false;
     }
 
     void drawStars()

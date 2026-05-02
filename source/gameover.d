@@ -38,7 +38,7 @@ struct GameOverState
         {
             drawNormalEnding(dt);
         }
-        return Keyboard.esc.isPressed;
+        return false;
     }
 
     void drawNormalEnding(float dt)
