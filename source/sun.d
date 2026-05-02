@@ -21,7 +21,7 @@ struct Sun
     int intensity = 0;
     float power;
     float basePower = 15;
-    float fadeDuration = 0.5f;
+    float fadeDuration = 0.3f;
     float fadeSpeed = 0.0f;
     bool fadingOut = false;
 
